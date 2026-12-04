@@ -747,12 +747,13 @@
     const wrapper = document.getElementById('authorWrapper');
     const mainCard = document.getElementById('mainAuthorCard'); // Башкы карточкаңыздын ID дареги
 
-    function updateAuthor(index, duration = 600) {
-        if (currentIndex === index) return;
+   function updateAuthor(index, duration = 600) {
+    if (index !== 0) return;   // <-- бул жалгыз жаңы сап
+    if (currentIndex === index) return;   // бул эле бар болчу
 
-        currentIndex = index;
-        const data = authors[index];
-
+    currentIndex = index;
+    const data = authors[index];
+    ...
         // Картага динамикалык өтүү убактысын берүү жана CSS классты кошуу
         if (mainCard) {
             mainCard.style.transition = `all ${duration / 1000}s cubic-bezier(0.25, 1, 0.5, 1)`;
