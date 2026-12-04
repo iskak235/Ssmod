@@ -747,12 +747,11 @@
     const wrapper = document.getElementById('authorWrapper');
     const mainCard = document.getElementById('mainAuthorCard'); // Башкы карточкаңыздын ID дареги
 
-   function updateAuthor(index, duration = 600) {
-    if (index !== 0) return;   // <-- бул жалгыз жаңы сап
-    if (currentIndex === index) return;   // бул эле бар болчу
+  function updateAuthor(index, duration = 600) {
+        if (currentIndex === index) return;
 
-    currentIndex = index;
-    const data = authors[index];
+        currentIndex = index;
+        const data = authors[index];
     ...
         // Картага динамикалык өтүү убактысын берүү жана CSS классты кошуу
         if (mainCard) {
@@ -804,7 +803,7 @@
 
     // Баштапкы жүктөө
     updateAuthor(0);
-   // startTimer();
+    startTimer();
 
     // Автоматтык алмашууну токтотуучу башкы функция
     function stopAutoplay() {
